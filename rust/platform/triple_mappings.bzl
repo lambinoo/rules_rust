@@ -87,6 +87,8 @@ SUPPORTED_T2_PLATFORM_TRIPLES = {
 
 _T3_PLATFORM_TRIPLES = {
     "aarch64-unknown-nto-qnx710": _support(std = True, host_tools = False),
+    "aarch64-unknown-qnx": _support(std = True, host_tools = False),
+    "x86_64-pc-qnx": _support(std = True, host_tools = False),
     "avr-none": _support(std = False, host_tools = False),
     "bpfeb-unknown-none": _support(std = False, host_tools = False),
     "bpfel-unknown-none": _support(std = False, host_tools = False),
@@ -179,6 +181,7 @@ _SYSTEM_TO_BUILTIN_SYS_SUFFIX = {
     "nixos": "nixos",
     "none": "none",
     "nto": "qnx",
+    "qnx": "qnx",
     "openbsd": "openbsd",
     "solaris": None,
     "uefi": "uefi",
@@ -204,6 +207,7 @@ _SYSTEM_TO_BINARY_EXT = {
     "nixos": "",
     "none": "",
     "nto": "",
+    "qnx": "",
     "threads": ".wasm",
     "uefi": ".efi",
     # This is currently a hack allowing us to have the proper
@@ -231,6 +235,7 @@ _SYSTEM_TO_STATICLIB_EXT = {
     "nixos": ".a",
     "none": ".a",
     "nto": ".a",
+    "qnx": ".a",
     "threads": ".a",
     "uefi": ".lib",
     "unknown": ".a",
@@ -255,6 +260,7 @@ _SYSTEM_TO_DYLIB_EXT = {
     "nixos": ".so",
     "none": ".so",
     "nto": ".a",
+    "qnx": ".a",
     "threads": ".wasm",
     "uefi": "",  # UEFI doesn't have dynamic linking
     "unknown": ".wasm",
@@ -303,6 +309,7 @@ _SYSTEM_TO_STDLIB_LINKFLAGS = {
     "nixos": ["-ldl", "-lpthread"],  # Same as `linux`.
     "none": [],
     "nto": [],
+    "qnx": [],
     "openbsd": ["-lpthread"],
     "solaris": ["-lsocket", "-lposix4", "-lpthread", "-lresolv"],
     "uefi": [],
@@ -383,6 +390,11 @@ def abi_to_constraints(abi, *, arch = None, system = None):
             all_abi_constraints.append("@apple_support//constraints:simulator")
         else:
             all_abi_constraints.append("@apple_support//constraints:device")
+    
+    if system == "qnx":
+        all_abi_constraints.append("@rules_qnx//platforms/abi:qnx800")
+    elif system == "nto":
+        all_abi_constraints.append("@rules_qnx//platforms/abi:qnx710")
 
     # TODO(bazelbuild/platforms#38): Implement when C++ toolchain is more mature and we
     # figure out how they're doing this
