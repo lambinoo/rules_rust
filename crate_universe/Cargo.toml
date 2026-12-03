@@ -78,9 +78,7 @@ crates-index = { version = "3.7.0", default-features = false, features = [
     "git",
 ] }
 hex = "0.4.3"
-indoc = "2.0.6"
 itertools = "0.14.0"
-normpath = "1.3.0"
 once_cell = "1.21.3"
 pathdiff = "0.2.3"
 regex = "1.11.1"
