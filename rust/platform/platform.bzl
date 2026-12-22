@@ -30,6 +30,7 @@ _SUPPORTED_SYSTEMS = [
     "linux",
     "windows",
     "nto",
+    "qnx",
 ]
 
 # buildifier: disable=unnamed-macro
