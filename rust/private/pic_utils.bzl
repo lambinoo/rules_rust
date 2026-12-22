@@ -176,7 +176,7 @@ def produces_pie_binaries(
         return version >= (1, 40, 0)
     if target_triple.system == "redox":
         return version >= (1, 38, 0)
-    if target_triple.system == "nto":
+    if target_triple.system in ["nto", "qnx"]:
         return version >= (1, 75, 0)
 
     return True

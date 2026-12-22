@@ -2939,6 +2939,8 @@ def _establish_debug_package_info(
         ctx.fragments.cpp,
     )
     debug_package_kwargs = {"dwo_files": dwo_files} if dwo_files != None else {}
+    if not hasattr(DebugPackageInfo, "dwo_files"):
+        debug_package_kwargs = {}
 
     return [
         DebugPackageInfo(
@@ -3359,7 +3361,7 @@ def _compute_rpaths(toolchain, output_dir, dep_info, use_pic, link_std_dylib, ou
     # without a version of Bazel that includes
     # https://github.com/bazelbuild/bazel/pull/13427. This is known to not be
     # included in Bazel 4.1 and below.
-    if toolchain.target_os not in ["linux", "darwin", "macos", "android"]:
+    if toolchain.target_os not in ["linux", "darwin", "macos", "android", "nto", "qnx"]:
         fail("Runtime linking is not supported on {}, but found {}".format(
             toolchain.target_os,
             dep_info.transitive_noncrates,

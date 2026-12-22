@@ -210,3 +210,6 @@ use_repo(
 
 llvm_tools_fixtures = use_extension("//test/unit/repository_utils:llvm_tools_fixtures.bzl", "fixtures", dev_dependency = True)
 use_repo(llvm_tools_fixtures, "llvm_linux_fixture", "llvm_macos_fixture", "llvm_static_fixture")
+
+# Custom deps
+bazel_dep(name = "rules_qnx", version = "1.0.0")
